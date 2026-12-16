@@ -39,9 +39,27 @@ deciding what agents may do before they do it.
 
 ## From observing agents to governing them
 
-Seeing what an agent did is the first step. Most teams soon need to control it too. Governance
-works with agents from any platform: anything that can call a remote MCP server, or make an HTTP
-check before it acts.
+Community shows what your agents did. **Pro and Enterprise add the control plane**: who each agent
+is, what it may do on whose behalf, when a person must approve an action, and the signed evidence
+that proves what happened. Governance works with agents from any platform: anything that can call
+a remote MCP server, or make an HTTP check before it acts.
+
+With Pro and Enterprise you can:
+
+- **Govern coding agents and MCP tools.** Tools such as Claude Code and opencode check with Torrix
+  before they act. A governed MCP gateway can deny or hold a tool call before it runs, and the
+  console includes a curated MCP connector catalog to speed up setup.
+- **Delegate authority with limits.** Give an agent its own identity, a delegation that narrows a
+  principal's authority, and policies with version history, policy packs and policy testing
+  against recorded history. See the behavior first in observe-only mode before enforcing it.
+- **Put a human in the loop when it matters.** Risk scoring routes high-risk actions to single-use
+  approvals; the oversight panel tracks approval rates and decision time, and canary checks help
+  catch rubber-stamping.
+- **Prove oversight later.** The tamper-evident action ledger records decisions, approvals and
+  governed tool calls. Pro and Enterprise export signed evidence bundles; Enterprise adds anchors,
+  auditor packs, read-only auditor tokens, SSO, directory sync and EU AI Act reports.
+- **Cut cost and catch problems earlier.** Pro adds the LLM judge, online evaluations and
+  guardrails, model routing and fallbacks, and content rules with a human review queue.
 
 | | Community (free) | Pro | Enterprise |
 |---|---|---|---|
@@ -51,11 +69,12 @@ check before it acts.
 | Content rules and human review queue | | ✓ | ✓ |
 | Agent identities, signed grants and delegated authority: which agent may do what, on whose behalf | | ✓ (10 agents) | ✓ (unlimited) |
 | Policy, risk scoring and single-use approvals for agent actions, with an audit trail | | ✓ | ✓ |
-| Governed MCP gateway: tool calls are checked and denied or held for approval before they run | | ✓ | ✓ |
+| Curated MCP connector catalog and governed MCP gateway: preset setup, with tool calls checked and denied or held before they run | | ✓ | ✓ |
 | Agent-to-agent delegation, signed calls to downstream servers, who-can-do-what view | | | ✓ |
 | Single sign-on, Entra ID, Okta and SCIM directory sync, EU AI Act reports, audit export | | | ✓ |
 
-The paid editions run on your servers too and keep your Community data when you upgrade. See
+The paid editions run on your servers too and keep your Community data when you upgrade. Read the
+full guide to [Pro and Enterprise features](docs/pro-and-enterprise.md), see
 [Editions and licensing](docs/editions-and-licensing.md), or
 [start a discussion](https://github.com/TorrixAI/torrix/discussions) to ask about a trial.
 

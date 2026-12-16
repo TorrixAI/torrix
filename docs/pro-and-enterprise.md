@@ -8,6 +8,42 @@ and how to set it up. For what each edition includes and how licensing works, se
 console with a **Pro** or **Ent** badge and a short description, so you can see what an upgrade
 adds.
 
+## See the control plane in action
+
+The highest-leverage reasons teams move to Pro or Enterprise:
+
+- **Govern coding agents and MCP tools before they act.** Claude Code and opencode can call
+  Torrix before a tool runs. The governed MCP gateway authorizes every tool call, holds risky calls
+  for approval, and can pin tool definitions to catch silent changes. A curated connector catalog
+  speeds up setup for filesystem, GitHub, Postgres, Slack, memory and fetch servers.
+- **Turn policy into a reviewed control loop.** Give agents identities and delegations, install
+  policy packs, test a policy against recorded history, run it in observe-only mode, then enforce
+  it. Risk scoring and single-use approvals keep people in the loop for the actions that matter.
+- **Show your work.** Every governed decision and approval is appended to a tamper-evident action
+  ledger. Export signed evidence bundles, verify them offline, and use Enterprise anchors, auditor
+  packs and read-only auditor tokens for external review.
+- **Improve quality and cost.** The judge, online evaluations and guardrails grade real runs and
+  can refuse later calls. Model routing and fallbacks move traffic to cheaper models and recover
+  from provider failures. Content rules catch sensitive or off-policy traffic.
+- **Meet enterprise identity and compliance needs.** Enterprise adds SSO with Entra ID or Okta,
+  SCIM directory sync, EU AI Act readiness reports, audit export to S3 or GCS, and SIEM export.
+
+All of it runs on your own servers and keeps your data. The console shows paid features you have
+not licensed with a **Pro** or **Ent** badge so you can see what an upgrade adds. To discuss a
+trial or a walkthrough, [start a discussion](https://github.com/TorrixAI/torrix/discussions).
+
+## Curated MCP connector catalog (Pro and Enterprise)
+
+The console includes a static, curated MCP connector catalog to reduce governed gateway setup
+friction. The initial entries are **filesystem, GitHub, Postgres, Slack, memory and fetch**.
+
+Choose a preset under **Agents > MCP servers** to pre-fill registration. The console shows the
+command and environment-key metadata, and after registration runs the existing test and sync
+checks. The catalog is a seed list, not a hosted marketplace, and it does not vet, host or sync
+third-party servers. Registration remains admin-only. Existing guarded outbound-request,
+authorization, secret-handling and policy rules apply, and no credentials are generated or stored.
+The catalog lives in the paid agent-control extension and is not available in Community.
+
 ## LLM judge and evaluations (Pro)
 
 The judge is any OpenAI-compatible model you point Torrix at. It grades things:
@@ -33,6 +69,24 @@ The judge is any OpenAI-compatible model you point Torrix at. It grades things:
 Set the endpoint, key and model under **Settings > Judge**. The key is stored encrypted on your
 server. Judge spend is tracked separately from your application spend and appears on the cost
 pages.
+
+### Judge calibration
+
+Pro also includes a small author-labelled synthetic seed set for checking judge health. Run it with:
+
+```sh
+TORRIX_EVAL_API_KEY=... bun run --cwd packages/enterprise eval:ci:calibration \
+  --judge-target https://example.test/v1/chat/completions
+```
+
+The command reports the sample size, confusion-matrix totals, false-positive rate and
+false-negative rate. Rates use actual negatives and actual positives as their respective
+denominators. `--score-threshold` defaults to `0.5`. Both rate thresholds default to `1/6`
+to tolerate one error in the 12-case seed set, and can be overridden with
+`--max-false-positive-rate` and `--max-false-negative-rate`. Invalid values fail with a usage error.
+Judge errors and unavailable configuration fail calibration rather than becoming fabricated scores.
+This calibration command is Pro-only and is not part of the Community `eval:ci` workflow. CI wiring
+for it is owner-managed.
 
 ## Model routing and savings (Pro)
 

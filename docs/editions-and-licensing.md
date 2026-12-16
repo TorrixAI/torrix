@@ -21,7 +21,7 @@ runs, settings, users and API keys.
 | MCP tool-definition pinning with drift alerts and held calls | | | ✓ |
 | Tamper-evident action ledger with signed evidence bundles | | ✓ | ✓ |
 | ID-JAG / Enterprise-Managed Authorization token exchange | | ✓ | ✓ |
-| Governed MCP gateway | | ✓ | ✓ |
+| Governed MCP gateway and curated connector catalog | | ✓ | ✓ |
 | Agent-to-agent delegation | | | ✓ |
 | Signed calls to downstream servers and the who-can-do-what view | | | ✓ |
 | Single sign-on (OIDC), directory sync (Entra ID, Okta, any SCIM 2.0 directory) and business record connectors | | | ✓ |
